@@ -67,7 +67,7 @@ CREATE TABLE patient (
         FOREIGN KEY (partner_id) REFERENCES partner(partner_id)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT chk_patient_birth
-        CHECK (birth_date <= CURRENT_DATE)
+        CHECK (birth_date BETWEEN '1900-01-01' AND '2100-12-31')
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   COMMENT='Пациенты — пробанды и их родители';
 
